@@ -31,8 +31,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Instalar e conferir dependências
         run: |
+          python -m venv "${RUNNER_TEMP}/regression-lab-venv"
+          source "${RUNNER_TEMP}/regression-lab-venv/bin/activate"
+          echo "${VIRTUAL_ENV}/bin" >> "${GITHUB_PATH}"
           python --version
-          python -m pip install --only-binary=:all: pip==26.3
+          python -m pip install --only-binary=:all: pip==26.3 setuptools==84.2.1
           python -m pip install --only-binary=:all: -c constraints/linux.txt -e ".[notebook,test]"
           python -m pip check
           python -m pip list --format=freeze

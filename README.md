@@ -35,7 +35,7 @@ py -3.13 -m venv .venv
 
 No ambiente ativado, os mesmos comandos locais também estão disponíveis como `regression-lab`. O `pyproject.toml` reúne o núcleo e os extras `notebook` e `test`. A resolução de referência está em `constraints/windows-py313.txt`.
 
-A CI usa Ubuntu 24.04 x64 com CPython 3.11, 3.12 e 3.13. Para reproduzir a instalação de um job em Linux, crie e ative um venv da versão desejada, instale `pip==26.3` e execute `python -m pip install --only-binary=:all: -c constraints/linux.txt -e ".[notebook,test]"`. A suíte inclui a execução de uma cópia temporária do notebook com kernel limpo. Os resultados e as versões efetivas ficam nos logs de cada execução. [Validação Python no GitHub Actions](https://github.com/THShikota/scikit-learn-model/actions/workflows/tests.yml)
+A CI usa Ubuntu 24.04 x64 com CPython 3.11, 3.12 e 3.13. Para reproduzir a instalação de um job em Linux, crie e ative um venv da versão desejada, instale `pip==26.3` e `setuptools==84.2.1` e execute `python -m pip install --only-binary=:all: -c constraints/linux.txt -e ".[notebook,test]"`. A suíte inclui a execução de uma cópia temporária do notebook com kernel limpo. Os resultados e as versões efetivas ficam nos logs de cada execução. [Validação Python no GitHub Actions](https://github.com/THShikota/scikit-learn-model/actions/workflows/tests.yml)
 
 ```powershell
 & .\.venv\Scripts\python.exe -m regression_lab.cli generate
