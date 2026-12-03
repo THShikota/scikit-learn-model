@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regression-lab"
+version = "0.1.0"
+description = "Laboratório educacional de regressão linear com dados sintéticos"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.3.3", "pandas==3.1.2", "scikit-learn==1.9.1"]
+
+[project.optional-dependencies]
+notebook = ["matplotlib==3.11.2", "ipykernel==7.4.0", "nbclient==0.11.0", "nbformat==5.11.1"]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+regression-lab = "regression_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

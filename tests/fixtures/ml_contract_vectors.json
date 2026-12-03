@@ -1,0 +1,1163 @@
+{
+  "artifact": {
+    "path": "artifacts/models.json",
+    "sha256": "74113ee8838f4b4e8c8b15cabb04dd03f81ee56eb0d875b580eb2ce9f006fa87"
+  },
+  "contractId": "scikit-learn-model-5.2.3.B",
+  "schemaVersion": 1,
+  "vectors": [
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 30.514249153416216,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-categoria-f",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 30.202856647756185,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-categoria-m-chave-permutada",
+      "inputKeyOrder": [
+        "genero",
+        "altura",
+        "peso",
+        "idade"
+      ],
+      "inputs": {
+        "altura": 173.75,
+        "genero": "M",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 30.20868901365647,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-imc-decimal",
+      "inputs": {
+        "altura": 173.75,
+        "peso": 79.25
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 30.349245228353094,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-altura-min",
+      "inputs": {
+        "altura": 140.01,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 30.666978038410925,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-altura-max",
+      "inputs": {
+        "altura": 204.98,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "altura"
+        },
+        "ok": false
+      },
+      "id": "sem-sinal-altura-abaixo",
+      "inputs": {
+        "altura": 140.00999999999996,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "altura"
+        },
+        "ok": false
+      },
+      "id": "sem-sinal-altura-acima",
+      "inputs": {
+        "altura": 204.98000000000002,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 31.05370260850973,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-idade-min",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 18.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 29.6151600615937,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-idade-max",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 82.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "idade"
+        },
+        "ok": false
+      },
+      "id": "sem-sinal-idade-abaixo",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 17.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "idade"
+        },
+        "ok": false
+      },
+      "id": "sem-sinal-idade-acima",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 83.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 29.56466565879233,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-peso-min",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 44.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 31.94459320588969,
+        "scenarioId": "sem-sinal"
+      },
+      "id": "sem-sinal-peso-max",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 131.97
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "sem-sinal-peso-abaixo",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 44.24999999999999
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "sem-sinal-peso-acima",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 131.97000000000003
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 29.53142893305569,
+        "scenarioId": "sem-sinal"
+      },
+      "expectedImc": 11.496252528701003,
+      "id": "sem-sinal-imc-min",
+      "inputs": {
+        "altura": 204.98,
+        "peso": 48.30357478464253
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 29.53142893305569,
+        "scenarioId": "sem-sinal"
+      },
+      "expectedImc": 11.496252528701005,
+      "id": "sem-sinal-imc-min-dentro",
+      "inputs": {
+        "altura": 204.98,
+        "peso": 48.303574784642535
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "imc"
+        },
+        "ok": false
+      },
+      "expectedImc": 11.496252528701001,
+      "id": "sem-sinal-imc-min-fora",
+      "inputs": {
+        "altura": 204.98,
+        "peso": 48.30357478464252
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 31.95840437609748,
+        "scenarioId": "sem-sinal"
+      },
+      "expectedImc": 64.37101533897234,
+      "id": "sem-sinal-imc-max",
+      "inputs": {
+        "altura": 140.01,
+        "peso": 126.18521459239084
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 31.95840437609748,
+        "scenarioId": "sem-sinal"
+      },
+      "expectedImc": 64.37101533897233,
+      "id": "sem-sinal-imc-max-dentro",
+      "inputs": {
+        "altura": 140.01,
+        "peso": 126.1852145923908
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "imc"
+        },
+        "ok": false
+      },
+      "expectedImc": 64.37101533897236,
+      "id": "sem-sinal-imc-max-fora",
+      "inputs": {
+        "altura": 140.01,
+        "peso": 126.18521459239086
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "sem-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 22.312361869336357,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-categoria-f",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 26.86446844233935,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-categoria-m-chave-permutada",
+      "inputKeyOrder": [
+        "genero",
+        "altura",
+        "peso",
+        "idade"
+      ],
+      "inputs": {
+        "altura": 173.75,
+        "genero": "M",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 27.327073634400982,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-imc-decimal",
+      "inputs": {
+        "altura": 173.75,
+        "peso": 79.25
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 46.05982320236974,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-altura-min",
+      "inputs": {
+        "altura": 140.04,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 0.354237581271974,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-altura-max",
+      "inputs": {
+        "altura": 204.92,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "altura"
+        },
+        "ok": false
+      },
+      "id": "com-sinal-altura-abaixo",
+      "inputs": {
+        "altura": 140.03999999999996,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "altura"
+        },
+        "ok": false
+      },
+      "id": "com-sinal-altura-acima",
+      "inputs": {
+        "altura": 204.92000000000002,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 11.52668571864497,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-idade-min",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 18.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 40.288488787155345,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-idade-max",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 82.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "idade"
+        },
+        "ok": false
+      },
+      "id": "com-sinal-idade-abaixo",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 17.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "idade"
+        },
+        "ok": false
+      },
+      "id": "com-sinal-idade-acima",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 83.0,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": -8.565414081845418,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-peso-min",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 44.11
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-multivariada",
+        "ok": true,
+        "prediction": 68.65538701632916,
+        "scenarioId": "com-sinal"
+      },
+      "id": "com-sinal-peso-max",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 131.99
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "com-sinal-peso-abaixo",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 44.10999999999999
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "com-sinal-peso-acima",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 131.99000000000004
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": -9.514202637473218,
+        "scenarioId": "com-sinal"
+      },
+      "expectedImc": 10.52178048515045,
+      "id": "com-sinal-imc-min",
+      "inputs": {
+        "altura": 204.92,
+        "peso": 44.18327778279298
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": -9.514202637473211,
+        "scenarioId": "com-sinal"
+      },
+      "expectedImc": 10.521780485150451,
+      "id": "com-sinal-imc-min-dentro",
+      "inputs": {
+        "altura": 204.92,
+        "peso": 44.18327778279299
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "imc"
+        },
+        "ok": false
+      },
+      "expectedImc": 10.521780485150448,
+      "id": "com-sinal-imc-min-fora",
+      "inputs": {
+        "altura": 204.92,
+        "peso": 44.18327778279297
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 119.83439225833189,
+        "scenarioId": "com-sinal"
+      },
+      "expectedImc": 65.7473942487249,
+      "id": "com-sinal-imc-max",
+      "inputs": {
+        "altura": 140.04,
+        "peso": 128.93854032864243
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "modelId": "linear-imc",
+        "ok": true,
+        "prediction": 119.83439225833186,
+        "scenarioId": "com-sinal"
+      },
+      "expectedImc": 65.74739424872489,
+      "id": "com-sinal-imc-max-dentro",
+      "inputs": {
+        "altura": 140.04,
+        "peso": 128.9385403286424
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "imc"
+        },
+        "ok": false
+      },
+      "expectedImc": 65.74739424872492,
+      "id": "com-sinal-imc-max-fora",
+      "inputs": {
+        "altura": 140.04,
+        "peso": 128.93854032864246
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "UNKNOWN_SCENARIO",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "sem-cenario",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "outro"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "UNKNOWN_MODEL",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "sem-modelo",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "objeto-invalido",
+      "inputs": [],
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "MISSING_FIELD",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "ausente-antes-de-extra",
+      "inputs": {
+        "a": 1,
+        "altura": 171,
+        "idade": 40
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "UNEXPECTED_FIELD",
+          "field": "z"
+        },
+        "ok": false
+      },
+      "id": "extra-ordenado",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": null,
+        "peso": 79.25,
+        "z": 1,
+        "😀": 2
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "booleano",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": true
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "texto",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": "79.25"
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "null",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": null
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "objeto",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": {}
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "array",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": []
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "idade"
+        },
+        "ok": false
+      },
+      "id": "idade-fracionaria",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42.5,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "UNKNOWN_CATEGORY",
+          "field": "genero"
+        },
+        "ok": false
+      },
+      "id": "categoria",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "f",
+        "idade": 42,
+        "peso": 0
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "OUT_OF_DOMAIN",
+          "field": "altura"
+        },
+        "ok": false
+      },
+      "id": "altura-zero",
+      "inputs": {
+        "altura": 0,
+        "peso": 90
+      },
+      "modelId": "linear-imc",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "INVALID_TYPE",
+          "field": "altura"
+        },
+        "ok": false
+      },
+      "id": "tipo-antes-de-finitude",
+      "inputs": {
+        "altura": "180",
+        "genero": "F",
+        "idade": 42,
+        "peso": {
+          "specialNumber": "NaN"
+        }
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "NON_FINITE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "nan",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": {
+          "specialNumber": "NaN"
+        }
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "NON_FINITE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "infinity",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": {
+          "specialNumber": "Infinity"
+        }
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "NON_FINITE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "menos-infinity",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": {
+          "specialNumber": "-Infinity"
+        }
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "NON_FINITE",
+          "field": "peso"
+        },
+        "ok": false
+      },
+      "id": "overflow",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": {
+          "specialNumber": "1e400"
+        }
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "expected": {
+        "error": {
+          "code": "NON_FINITE",
+          "field": "idade"
+        },
+        "ok": false
+      },
+      "id": "inteiro-python-overflow",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": {
+          "specialNumber": "integerOverflow"
+        },
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    },
+    {
+      "artifactMutation": "wrongVersion",
+      "expected": {
+        "error": {
+          "code": "INVALID_ARTIFACT",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "wrongVersion",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "outro"
+    },
+    {
+      "artifactMutation": "wrongDimensions",
+      "expected": {
+        "error": {
+          "code": "INVALID_ARTIFACT",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "wrongDimensions",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "outro"
+    },
+    {
+      "artifactMutation": "wrongOrder",
+      "expected": {
+        "error": {
+          "code": "INVALID_ARTIFACT",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "wrongOrder",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "outro"
+    },
+    {
+      "artifactMutation": "missingMetadata",
+      "expected": {
+        "error": {
+          "code": "INVALID_ARTIFACT",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "missingMetadata",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "outro"
+    },
+    {
+      "artifactMutation": "nonFiniteCoefficient",
+      "expected": {
+        "error": {
+          "code": "INVALID_ARTIFACT",
+          "field": null
+        },
+        "ok": false
+      },
+      "id": "nonFiniteCoefficient",
+      "inputs": [],
+      "modelId": "outro",
+      "scenarioId": "outro"
+    },
+    {
+      "artifactMutation": "overflowPrediction",
+      "expected": {
+        "error": {
+          "code": "NON_FINITE",
+          "field": "prediction"
+        },
+        "ok": false
+      },
+      "id": "previsao-nao-finita",
+      "inputs": {
+        "altura": 173.75,
+        "genero": "F",
+        "idade": 42,
+        "peso": 79.25
+      },
+      "modelId": "linear-multivariada",
+      "scenarioId": "com-sinal"
+    }
+  ]
+}

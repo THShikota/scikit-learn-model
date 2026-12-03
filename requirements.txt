@@ -1,5 +1,3 @@
-pandas
-matplotlib
-seaborn
-scipy
-scikit-learn
+# Ambiente de referência: Windows x64, Python 3.13.6.
+-c constraints/windows-py313.txt
+-e .[notebook,test]

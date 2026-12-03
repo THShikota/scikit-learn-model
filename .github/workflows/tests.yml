@@ -1,0 +1,47 @@
+name: Validação Python
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Linux / Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar e conferir dependências
+        run: |
+          python --version
+          python -m pip install --only-binary=:all: pip==26.3
+          python -m pip install --only-binary=:all: -c constraints/linux.txt -e ".[notebook,test]"
+          python -m pip check
+          python -m pip list --format=freeze
+      - name: Validar datasets e artefato fixo
+        run: |
+          regression-lab validate
+          regression-lab evaluate > "${RUNNER_TEMP}/evaluation.jsonl"
+          echo "Artefato fixo validado."
+      - name: Conferir os vetores do contrato
+        run: python -m pytest -q tests/test_contract.py -k test_contract_shared_vectors
+      - name: Executar suíte completa e notebook
+        run: python -m pytest -q --durations=5
