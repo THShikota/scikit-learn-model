@@ -1,10 +1,42 @@
-# Laboratório de regressão linear com dados sintéticos
+# Laboratório de Machine Learning com dados sintéticos
 
 Experimento educacional em Python e scikit-learn. Compara a média do treino, uma regressão com atributos brutos e uma regressão que usa apenas IMC. O alvo é um índice numérico artificial, sem interpretação médica ou uso diagnóstico.
 
 A ideia de comparar regressões com atributos brutos e IMC vem do exercício **Meu primeiro modelo com Scikit-Learn**, do curso Desenvolvimento de IA da Rocketseat. A implementação atual usa um gerador próprio e um esquema novo. O material do curso pertence ao histórico do projeto. [Curso Desenvolvimento de IA](https://github.com/rocketseat-education/Desenvolvimento-de-IA)
 
-## Geração
+## Classificação binária e análise exploratória
+
+**Experimento educacional com dados inteiramente sintéticos. Não representa diagnóstico, avaliação de risco ou recomendação médica.**
+
+A classificação tem seus próprios CSVs com 2.000 registros por cenário. O gerador usa PCG64, semente 5401 e fluxos separados para atributos e alvo. Idade é uniforme discreta de 21 a 79 anos, peso de 48 a 124 kg em centésimos, altura de 145 a 201 cm em centésimos e F/M são equiprováveis. IMC deriva de peso e altura. A classe segue uma Bernoulli com probabilidade 0,5 sem sinal, e `sigmoide(-0.25 + 0.035*(idade-50) + 0.10*(imc-28) - 0.018*(altura-173) + 0.55*I(genero=M))` com sinal. A fórmula e as unidades são convenções educacionais.
+
+```powershell
+python -m classification_lab.cli generate
+python -m classification_lab.cli validate
+python -m classification_lab.cli export
+python -m classification_lab.cli evaluate
+python -m classification_lab.cli predict --scenario com-sinal --model logistic-regression --inputs entrada.json
+python -m pytest -q
+```
+
+Use a instalação abaixo e os campos `idade,peso,altura,genero` no arquivo `entrada.json`, conforme o exemplo de regressão. A classificação retorna a probabilidade estimada da classe sintética 1 e a classe simulada. O limiar padrão é 0,5 e a igualdade gera classe positiva simulada. `--threshold` aceita outro valor em [0, 1]. Os domínios inclusivos são os do gerador. A saída é binary64 e a decisão usa a probabilidade sem arredondamento. A comparação pode ser sensível a diferenças de plataforma muito próximas ao limiar.
+
+A divisão 75/25 é estratificada com semente 541; a CV estratificada usa cinco folds e semente 542. A logística padroniza idade, peso, altura e IMC dentro de cada fold e codifica M em relação a F. A referência DummyClassifier usa a frequência de positivos do treino.
+
+| Cenário | Modelo | ROC-AUC CV média ± DP | ROC-AUC teste | Average Precision | Brier |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Sem sinal | Dummy prior | 0,5000 ± 0,0000 | 0,5000 | 0,4920 | 0,2499 |
+| Sem sinal | Logística | 0,5298 ± 0,0222 | 0,4964 | 0,5127 | 0,2511 |
+| Com sinal | Dummy prior | 0,5000 ± 0,0000 | 0,5000 | 0,5340 | 0,2488 |
+| Com sinal | Logística | 0,7940 ± 0,0416 | 0,8075 | 0,8279 | 0,1789 |
+
+ROC-AUC mede ordenação, Average Precision pondera precisão por incrementos de recall e Brier mede erro quadrático das probabilidades. Os resultados são específicos do processo artificial. A curva de calibração descreve o holdout, e ajustes exploratórios do limiar não representam validação independente.
+
+`classification_lab` contém geração, treinamento, contrato e CLI de classificação. `visualization_lab` produz as séries. A exportação grava `artifacts/classification.json`, `artifacts/visualizations.json` e o fixture independente em `tests/fixtures/classification_contract_vectors.json`. Os notebooks `notebooks/analise_exploratoria.ipynb` e `notebooks/classificacao_sintetica.ipynb` consomem as funções dos pacotes. A análise exploratória usa o treino, e as curvas, resíduos e comparações de teste usam o holdout. A regressão conserva os datasets, o contrato e o snapshot descritos a seguir.
+
+Para o futuro playground Astro, recomenda-se carregar as visualizações sob demanda por área. O artefato de referência permanece único, com cerca de 289 kB brutos e 94 kB em gzip.
+
+## Geração para regressão
 
 Cada cenário tem 1.000 registros independentes gerados pelo NumPy, com algoritmo PCG64, versão do gerador `1.0.0` e semente base 42. `SeedSequence([42, índice_do_cenário]).spawn(2)` deriva um fluxo para os atributos e outro para o alvo. Os índices são 0 para `sem-sinal` e 1 para `com-sinal`. Os atributos são sorteados por coluna, nesta ordem:
 

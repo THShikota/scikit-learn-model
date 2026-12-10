@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "regression-lab"
 version = "0.1.0"
-description = "Laboratório educacional de regressão linear com dados sintéticos"
+description = "Laboratório educacional de regressão linear, classificação binária e análise exploratória com experimentos sintéticos reproduzíveis"
 requires-python = ">=3.11"
 dependencies = ["numpy==2.3.3", "pandas==3.1.2", "scikit-learn==1.9.1"]
 
@@ -15,6 +15,7 @@ test = ["pytest==9.2.0"]
 
 [project.scripts]
 regression-lab = "regression_lab.cli:main"
+classification-lab = "classification_lab.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

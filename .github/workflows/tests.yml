@@ -39,12 +39,26 @@ jobs:
           python -m pip install --only-binary=:all: -c constraints/linux.txt -e ".[notebook,test]"
           python -m pip check
           python -m pip list --format=freeze
-      - name: Validar datasets e artefato fixo
+      - name: Verificar referências fixas
+        run: |
+          sha256sum --check --strict <<'SHA256'
+          74113ee8838f4b4e8c8b15cabb04dd03f81ee56eb0d875b580eb2ce9f006fa87  artifacts/models.json
+          304571e4642a5be20101c99a541218e70134e38a911e8861972c5d16f35df0d8  tests/fixtures/ml_contract_vectors.json
+          bef06ec42c22c995a7c34897fdd0a194fb8548c51616d8f992e57cc4e9f13fc9  artifacts/classification.json
+          ddba722263820596dd6bd5472eb0c0cf95594eef1ecb3fa9b4d05b4e7911ec29  artifacts/visualizations.json
+          36cbd8a7e5855351aa6902fb26ec2a8791b40bf7800aecf04a7c21b1d5384ea0  tests/fixtures/classification_contract_vectors.json
+          3b56c012f467e58815d688ece8c23f834d2df8722b106718efedc38721a3a35c  datasets/sem_sinal.csv
+          c7a02a90b25088051a9e0a98b4dc1bd93a8536aef726adf2c3ed4fb317f3c026  datasets/com_sinal.csv
+          5764a558b28b13fbc79b74b066e06f557175a8a748240ebc48012f6246760db3  datasets/classificacao_sem_sinal.csv
+          1d61ad4db4c5ee46c717b10beaf69ee76aaac51cca12887ce01ead4fc832d436  datasets/classificacao_com_sinal.csv
+          SHA256
+      - name: Validar datasets e artefatos de inferência
         run: |
           regression-lab validate
           regression-lab evaluate > "${RUNNER_TEMP}/evaluation.jsonl"
-          echo "Artefato fixo validado."
-      - name: Conferir os vetores do contrato
-        run: python -m pytest -q tests/test_contract.py -k test_contract_shared_vectors
-      - name: Executar suíte completa e notebook
+          classification-lab validate
+          classification-lab evaluate > "${RUNNER_TEMP}/classification-evaluation.json"
+      - name: Conferir os vetores dos dois contratos
+        run: python -m pytest -q tests/test_contract.py::test_contract_shared_vectors tests/test_classification_contract.py::test_classification_vectors
+      - name: Executar suíte completa, incluindo visualizações e notebooks
         run: python -m pytest -q --durations=5
